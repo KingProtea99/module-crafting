@@ -12,7 +12,7 @@ Recipes written as text: materials go in, something else comes out after a while
 tools\module.ps1 add -Project <your project> crafting
 ```
 
-Copy `modules/crafting/assets/recipe/camp.recipe` to your project's `assets/recipe/` and edit it.
+Copy `modules/crafting/docs/examples/camp.recipe` to your project's `assets/recipe/` and edit it.
 
 ## Writing recipes
 
@@ -49,7 +49,7 @@ Under `kind Match` instead, the team shares one bench.
 
 | | Names |
 |---|---|
-| Events | `started`, `crafted`, `refused`. `from` picks a recipe |
+| Events | `started`, `crafted`, `refused`. `from` picks a recipe. A row's amount is multiplied by the times queued for `started` and `refused`, by 1 for `crafted` |
 | Actions | `add`, `remove` (with a material, amount), `craft` (with a recipe, amount times), `cancel` (with a recipe) |
 
 ## From code

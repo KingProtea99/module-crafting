@@ -111,7 +111,7 @@ static void composed() {
 }
 
 static void screen(const std::string& moduleFolder) {
-    std::ifstream in(moduleFolder + "/assets/recipe/camp.recipe", std::ios::binary);
+    std::ifstream in(moduleFolder + "/docs/examples/camp.recipe", std::ios::binary);
     std::stringstream text;
     text << in.rdbuf();
     Files files;

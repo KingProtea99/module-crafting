@@ -12,6 +12,7 @@ MEALKIT_STRUCT(RowVm) {
     MEALKIT_FIELD(std::string, title, {}, "What is made");
     MEALKIT_FIELD(std::string, needs, {}, "Inputs, \"wood 3 / 2   stone 0 / 1\" (have / needed)");
     MEALKIT_FIELD(u32, index, 0, "Recipe number");
+    MEALKIT_FIELD(bool, blocked, false, "Can't be done now (shown dimmed)");
     MEALKIT_FIELD(bool, can, false, "Can be queued now");
 };
 
@@ -48,6 +49,7 @@ inline void fill(CraftingVm& vm, const Bench& bench, const Files& files, const S
         }
         row.index = i;
         row.can = craftable(bench, files.book, i) > 0 && place(bench, i) != kNone;
+        row.blocked = !row.can;
     }
 }
 

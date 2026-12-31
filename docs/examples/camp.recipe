@@ -1,4 +1,4 @@
-# Example recipes: copy to your project's assets/recipe/ and edit.
+# Example recipes: copy to your project's assets/recipe/ and edit. (Kept under docs/ so a game does not read it by itself.)
 @format recipe 1
 
 recipe plank

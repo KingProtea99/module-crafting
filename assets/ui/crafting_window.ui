@@ -58,6 +58,7 @@ board crafting_window 1920 1080
           content {title}
           fontSize 24
           color #FFFFFF
+          when {blocked} color #FFFFFF70
         end
         text needs
           size fill hug
