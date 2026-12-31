@@ -69,6 +69,8 @@ const auto made = crafting::step(state.bench, files.book); // once per tick; the
 
 `assets/ui/crafting_window.ui` lists the recipes with what you have and need. Fill it with `crafting::fill(vm, bench, files, ctx.strings)`, set `vm.open`, and handle `crafting.craft`: the action's list index is the recipe.
 
+A button press reaches only this PC: send it to the simulation as a command (`mealkit::sim::sendCommand`, the row number in it) and act on it in `World::step()`, so every player sees the same result.
+
 ## Version history
 
 - 0.1.0: first version

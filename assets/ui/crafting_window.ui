@@ -21,11 +21,12 @@ board crafting_window 1920 1080
       fontSize 36
       color #FFFFFF
     end
+    # keeps its height while nothing is made, so the rows don't move under the pointer
     frame now
-      size fill hug
+      size fill 28
       layout row
+      align center
       gap 16
-      visible busy
       text making
         size fill hug
         content {making}
@@ -34,6 +35,7 @@ board crafting_window 1920 1080
       end
       text percent
         content {progress:pct}
+        visible busy
         fontSize 22
         color #8EE59B
       end
