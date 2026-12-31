@@ -1,0 +1,15 @@
+# Example recipes: copy to your project's assets/recipe/ and edit.
+@format recipe 1
+
+recipe plank
+  title Planks
+  in log 1
+  out plank 4
+  seconds 2
+
+recipe torch
+  title Torch
+  in plank 1
+  in coal 1
+  out torch 3
+  seconds 1.5

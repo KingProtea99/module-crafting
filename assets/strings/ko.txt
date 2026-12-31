@@ -1,0 +1,3 @@
+# Crafting module text (Korean)
+@format strings 1
+crafting.title = 제작

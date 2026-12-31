@@ -1,0 +1,15 @@
+# MealKit source module (docs/MODULES.md in the engine). Read by the engine build and tools\module.ps1.
+@format module 1
+name crafting
+version 0.1.0
+engine 0.9.74
+title Crafting
+summary Recipes written as text: gather materials, craft over time, cancel for a refund
+category world
+features Recipes written as text, no code | Crafting takes time and queues up | Cancel and get materials back | Ready-made crafting screen
+summary.ko 글로 쓰는 조합법: 재료를 모으고, 시간을 들여 만들고, 취소하면 돌려받기
+features.ko 코드 없이 글로 쓰는 조합법 | 시간이 걸리고 줄 서는 제작 | 취소하면 재료 돌려받기 | 바로 쓰는 제작 화면
+tags gameplay recipe materials survival ui
+icon gameplay
+requires sim 0.1
+with inventory loot shop

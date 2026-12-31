@@ -1,0 +1,71 @@
+# MealKit UI (hand-written): the recipes with what they need, and what is being made (crafting module).
+#   use crafting modules/crafting/ui/crafting_window.ui
+# View model: crafting::CraftingVm (modules/crafting/view/CraftingView.h). Action: crafting.craft (the action's list index is the row).
+# Text: modules/crafting/strings (a project line with the same key wins).
+@format ui 1
+board crafting_window 1920 1080
+  navigation
+  frame window
+    pos 560 180
+    size 800 hug
+    constraints center center
+    visible open
+    layout column
+    gap 16
+    padding 28 32
+    fill #000000D0
+    radius 16
+    text title
+      size fill hug
+      key crafting.title
+      fontSize 36
+      color #FFFFFF
+    end
+    frame now
+      size fill hug
+      layout row
+      gap 16
+      visible busy
+      text making
+        size fill hug
+        content {making}
+        fontSize 22
+        color #8EE59B
+      end
+      text percent
+        content {progress:pct}
+        fontSize 22
+        color #8EE59B
+      end
+    end
+    frame rows
+      size fill hug
+      layout column
+      gap 8
+      list rows
+      frame row
+        size fill hug
+        layout column
+        gap 4
+        padding 10 16
+        fill #FFFFFF14
+        radius 10
+        button crafting.craft
+        on hover fill #FFFFFF28
+        on focus stroke 2 #FFD86A
+        text label
+          size fill hug
+          content {title}
+          fontSize 24
+          color #FFFFFF
+        end
+        text needs
+          size fill hug
+          content {needs}
+          fontSize 18
+          color #FFFFFFB0
+        end
+      end
+    end
+  end
+end

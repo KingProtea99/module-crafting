@@ -1,0 +1,74 @@
+# Crafting
+
+Recipes written as text: materials go in, something else comes out after a while. A queue of four jobs, and cancelling gives the materials back.
+
+- Version 0.1.0, engine 0.9.74 or later, requires the `sim` engine module
+- State: `crafting::Bench`
+- Code: `sim/Crafting.h` (rules), `sim/CraftingSystem.cpp` (registered system), `view/CraftingView.h` (screen)
+
+## Adding
+
+```
+tools\module.ps1 add -Project <your project> crafting
+```
+
+Copy `modules/crafting/assets/recipe/camp.recipe` to your project's `assets/recipe/` and edit it.
+
+## Writing recipes
+
+```
+@format recipe 1
+
+recipe torch
+  title Torch
+  in plank 1
+  in coal 1
+  out torch 3
+  seconds 1.5
+```
+
+| Line | Meaning |
+|---|---|
+| `in` | A material and how many (1 when left out). 1 to 4 lines |
+| `out` | What comes out. 1 to 4 lines |
+| `seconds` | How long one takes. Left out: made on the next tick |
+| `title` | What the screen shows: a strings key or the text |
+
+Materials are whatever the recipes name (up to 32). At most 32 recipes. A mistake is reported with its file and line, and there are then no recipes at all.
+
+## Designer surface
+
+```
+kind Pawn
+  use crafting
+order
+  crafting
+```
+
+Under `kind Match` instead, the team shares one bench.
+
+| | Names |
+|---|---|
+| Events | `started`, `crafted`, `refused`. `from` picks a recipe |
+| Actions | `add`, `remove` (with a material, amount), `craft` (with a recipe, amount times), `cancel` (with a recipe) |
+
+## From code
+
+```cpp
+#include "crafting/sim/CraftingSystem.h"
+MEALKIT_FIELD(crafting::Bench, bench, {}, "Bench");
+
+crafting::add(state.bench, files.material("log"), 1);
+crafting::craft(state.bench, files.book, files.recipe("plank"));
+const auto made = crafting::step(state.bench, files.book); // once per tick; the recipe finished, or kNone
+```
+
+`cancel` gives back the materials of everything still queued, also of the one half made.
+
+## The screen
+
+`assets/ui/crafting_window.ui` lists the recipes with what you have and need. Fill it with `crafting::fill(vm, bench, files, ctx.strings)`, set `vm.open`, and handle `crafting.craft`: the action's list index is the recipe.
+
+## Version history
+
+- 0.1.0: first version
