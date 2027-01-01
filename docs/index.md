@@ -2,9 +2,9 @@
 
 Recipes written as text: materials go in, something else comes out after a while. A queue of four jobs, and cancelling gives the materials back.
 
-- Version 0.1.0, engine 0.9.74 or later, requires the `sim` engine module
+- Version 0.1.1, engine 0.9.74 or later, requires the `sim` engine module
 - State: `crafting::Bench`
-- Code: `sim/Crafting.h` (rules), `sim/CraftingSystem.cpp` (registered system), `view/CraftingView.h` (screen)
+- Code: `sim/Crafting.h` (rules), `sim/CraftingSystem.cpp` (registered system), `view/CraftingView.h` (screen), `editor/Demo.cpp` (demo in the editor)
 
 ## Adding
 
